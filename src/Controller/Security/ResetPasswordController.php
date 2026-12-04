@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Form\Type\Security\ChangePasswordFormType;
 use App\Form\Type\Security\ResetPasswordRequestFormType;
 use App\Service\MailerService;
+use App\Service\UserService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -27,6 +28,7 @@ class ResetPasswordController extends AbstractController
         private readonly ResetPasswordHelperInterface $resetPasswordHelper,
         private readonly EntityManagerInterface $entityManager,
         private readonly MailerService $mailerService,
+        private readonly UserService $userService,
     ) {
     }
 
@@ -111,6 +113,7 @@ class ResetPasswordController extends AbstractController
 
             // Encode(hash) the plain password, and set it.
             $user->setPlainPassword($plainPassword);
+            $this->userService->updateUser($user);
             $this->entityManager->flush();
 
             // The session is cleaned up after the password has been changed.
