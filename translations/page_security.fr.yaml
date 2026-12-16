@@ -13,6 +13,7 @@ security:
         back_home: "Retour à l'accueil"
         error:
             title: "Échec de la connexion"
+            account_disabled: "Votre compte est désactivé."
 
     # ── Inscription ──────────────────────────────────────────────
     register:

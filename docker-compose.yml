@@ -18,6 +18,8 @@ services:
       MYSQL_DATABASE: db
       MYSQL_USER: admin
       MYSQL_PASSWORD: admin
+    volumes:
+        - db_data:/var/lib/mysql
 
   php:
     build:
@@ -55,3 +57,5 @@ services:
     command: bin/maildev --web 80 --smtp 25 --hide-extensions STARTTLS
     ports:
       - "8081:80"
+volumes:
+    db_data:
